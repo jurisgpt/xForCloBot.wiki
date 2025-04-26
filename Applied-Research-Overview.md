@@ -1,4 +1,7 @@
-# xForCloBot – Wrongful Foreclosure Decision Support System Wiki
+# xForCloBot – AI-Assisted Foreclosure Defense Decision Support System
+
+**xForCloBot is an AI-assisted decision support system that triages wrongful foreclosure claims by applying structured legal reasoning, empirical litigation patterns, and explainable AI to optimize case intake decisions.**
+
 
 # Table of Contents
 
