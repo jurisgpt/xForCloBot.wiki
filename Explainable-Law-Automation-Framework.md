@@ -91,6 +91,10 @@ exercise_power_permitted(Person, Inst) :-
 power_exercise_after_death(Pwr) :-
         \+ revocable_by_death(Pwr).
 
+```  
+### 4.4 Stage 4 • Explanation Module (excerpt)
+
+```prolog
 no_estate_reference_required(Pwr) :-
         power_exercise_after_death(Pwr).  % rule reuse
 
@@ -105,3 +109,4 @@ no_estate_reference_required(Pwr) :-
 
 #pred power_exercise_after_death(Pwr) ::
       '@(Pwr) survives the grantor’s death and remains exercisable'.
+``` 
