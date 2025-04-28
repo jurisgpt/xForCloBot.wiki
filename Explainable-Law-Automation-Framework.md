@@ -1,4 +1,5 @@
 # Framework for Automated Rule-File Generation from Raw Statutory Text  
+
 *Explainable Law & Policy Automation (ELPA) — xForClo Bot Project*
 
 ---
@@ -75,7 +76,7 @@ Each generated file begins with a verbatim copy of the statutory text to guarant
 
 ### 4.3  Stage 3 Logic Module (excerpt)  
 
-```prolog
+
 % Article23_2_114.pl   –  auto-generated
 % Source: O.C.G.A. § 23-2-114  (2024 version)
 
