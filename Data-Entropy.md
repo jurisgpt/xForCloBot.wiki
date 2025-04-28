@@ -1,7 +1,7 @@
 Entropy Estimation for Document Analysis
 Overview
-In the xForCloBot project, a key analytical tool we can integrate is entropy measurement of legal documents and client narratives. Entropy quantifies the amount of uncertainty, diversity, or information density in a text. Higher entropy often suggests more diverse vocabulary and less redundancy, while lower entropy indicates simpler, more repetitive language. This measure can help xForCloBot assess document complexity, evaluate case narratives, and assist in automated triage and prioritization.
-We focus initially on Shannon entropy at the word level, which is computationally simple and interpretable.
+In the xForCloBot project, a key analytical tool we  factor in is entropy measurement of legal documents, evidence, legal research and client narratives. Entropy helps quantify  amount of uncertainty, diversity, or information density in a text. Higher entropy often suggests more diverse vocabulary and less redundancy, while lower entropy indicates simpler, more repetitive language. This measure is leveraged by  xForCloBot assess document complexity, evaluate case narratives, and assist human in case viability triage and prioritization.We focus initially on Shannon entropy at the word level, which is computationally simple and interpretable.
+
 Definitions
 
 Shannon Entropy:
