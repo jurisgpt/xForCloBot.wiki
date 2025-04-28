@@ -135,4 +135,5 @@ The ELPA pipeline allows xForClo Bot to ingest raw statutes, emit executable rul
 ### 7 References
 
 Georgia Code § 23-2-114 — “Powers of sale to be construed strictly; manner of sale; who may exercise” (2024).
+
 Arias J. et al. — Automated Legal Reasoning with Discretion to Act using s(LAW), arXiv:2401.14511 (2024).
