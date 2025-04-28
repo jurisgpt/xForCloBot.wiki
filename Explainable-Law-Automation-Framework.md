@@ -1,0 +1,96 @@
+# Framework for Automated Rule-File Generation from Raw Statutory Text  
+*Explainable Law & Policy Automation (ELPA) — xForClo Bot Project*
+
+---
+
+## Abstract  
+Modern legal-tech systems must convert prose-based statutes into representations that are **(i) formally precise** for automated reasoning and **(ii) intelligible** for lawyers, judges, and lay users.  
+This page describes a four-stage pipeline that transforms unstructured legislation into three interoperable artifacts:
+
+| Artifact | Extension | Purpose |
+|----------|-----------|---------|
+| **Logic Module** | `.pl` | Executable s(CASP) / Prolog rules |
+| **Explanation Module** | `.pred.pl` | Natural-language glosses used by the justification engine |
+| **Domain Facts Module** (optional) | `.facts.pl` | Case-specific facts (actors, instruments, dates) |
+
+Transformer-based linguistic preprocessing identifies operative language, while s(CASP)’s goal-directed, justification-preserving execution renders the rules both executable and self-explaining.  
+The result meets key explainable-AI criteria — verifiability, traceability, and operational transparency — without sacrificing doctrinal fidelity.
+
+---
+
+## 1  Introduction  
+xForClo Bot focuses on wrongful-foreclosure triage, a domain in which minor drafting errors or timing mistakes can cost homeowners their property.  
+Georgia’s foreclosure statutes—like most legislation—are written for humans, not machines.  
+We therefore need a repeatable method that
+
+1. **Extracts normative force** (obligations, permissions, conditions), and  
+2. **Emits executable logic** *with a built-in audit trail*.
+
+The framework below operationalises this mandate.
+
+---
+
+## 2  Related Work  
+Early projects encoded statutes in first-order or description logics; later systems adopted bottom-up Answer-Set Programming (ASP).  
+Both families struggle with *open-texture* phrases such as **“fairly exercised”** and provide little transparency.  
+s(CASP)’s top-down, predicate ASP model delivers complete justification trees in natural language, resolving both shortcomings.  
+The s(LAW) research programme has validated this approach on Spanish administrative regulations, showing near-linear scaling and human-readable proofs.
+
+---
+
+## 3  Pipeline Architecture  
+
+| Stage | Purpose | Core Output |
+|-------|---------|-------------|
+| **S1  Linguistic Decomposition** | Tag every **operative verb** (*shall*, *may*) and **condition** (*unless*, *if*, *except*). | Token stream with semantic roles |
+| **S2  Effect Grouping** | Collapse each minimal “verb + scope + condition” bundle into a *single legal effect* — one predicate head. | Abstract effect graph |
+| **S3  Logic Module Synthesis** | Translate each effect into s(CASP)/Prolog clauses, preserving conditional structure via negation-as-failure (`\+`). | `ArticleXYZ.pl` |
+| **S4  Explanation Module Synthesis** | Emit 1-2 `#pred` annotations per predicate, producing plain-English glosses used by s(CASP)’s justification engine. | `ArticleXYZ.pred.pl` |
+| **(Optional) S5  Domain Facts** | Load case-specific facts (e.g., `heir(alice)`). | `ArticleXYZ.facts.pl` |
+
+Each generated file begins with a verbatim copy of the statutory text to guarantee provenance.
+
+---
+
+## 4  Case Study — Georgia Code § 23-2-114  
+
+### 4.1  Stage 1 Operative Verbs & Conditions  
+
+| Clause (abridged) | Verb | Condition |
+|-------------------|------|-----------|
+| Powers **shall** be strictly construed / fairly exercised | `shall` | — |
+| Sale terms **shall** follow public-sale procedure | `shall` | *In the absence of contrary stipulations* |
+| Successors **may** exercise the power | `may` | *Unless instrument provides to the contrary* |
+| Power **may** be exercised after death | `may` | *If power not revocable by death* |
+| Reference to estate **shall not** be required | `shall not` | same |
+
+### 4.2  Stage 2 Effect Groups → Predicate Heads  
+
+| Effect Group | Predicate(s) |
+|--------------|--------------|
+| Construction rules | `power_strictly_construed`, `power_fairly_exercised` |
+| Default sale terms | `sale_terms_follow_public/1` |
+| Authorized exercise | `exercise_power_permitted/2` |
+| Post-death execution | `power_exercise_after_death/1`, `no_estate_reference_required/1` |
+
+### 4.3  Stage 3 Logic Module (excerpt)  
+
+```prolog
+% Article23_2_114.pl   –  auto-generated
+% Source: O.C.G.A. § 23-2-114  (2024 version)
+
+power_strictly_construed.
+power_fairly_exercised.
+
+sale_terms_follow_public(Inst) :-
+        \+ stipulation_contrary(Inst, sale_terms).
+
+exercise_power_permitted(Person, Inst) :-
+        authorized_person(Person),
+        \+ instrument_provides_contrary(Inst, exercise_power).
+
+power_exercise_after_death(Pwr) :-
+        \+ revocable_by_death(Pwr).
+
+no_estate_reference_required(Pwr) :-
+        power_exercise_after_death(Pwr).      % rule reuse
