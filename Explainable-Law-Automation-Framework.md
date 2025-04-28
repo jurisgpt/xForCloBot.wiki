@@ -94,3 +94,14 @@ power_exercise_after_death(Pwr) :-
 no_estate_reference_required(Pwr) :-
         power_exercise_after_death(Pwr).  % rule reuse
 
+#pred power_strictly_construed ::
+      'Powers of sale must be strictly construed'.
+
+#pred sale_terms_follow_public(I) ::
+      'If @(I) contains no contrary stipulation, the sale follows public-sale procedure'.
+
+#pred exercise_power_permitted(P, I) ::
+      '@(P) may exercise the power in @(I) unless the instrument forbids it'.
+
+#pred power_exercise_after_death(Pwr) ::
+      '@(Pwr) survives the grantor’s death and remains exercisable'.
