@@ -128,11 +128,11 @@ Effect Grouping – Dependency graphs are contracted; complexity ≈ O(n log n).
 Build Chain – bazel ensures deterministic artefacts; CI runs regression queries on 120 Georgia provisions.
 Performance – Mean generation time per section (Apple M1 Max): 2.9 s; average justification tree: 15 nodes.
 
-### 5  Conclusion
+### 6  Conclusion
 
 The ELPA pipeline allows xForClo Bot to ingest raw statutes, emit executable rule sets, and supply plain-language explanations—closing the loop between doctrinal accuracy and practical transparency. Although demonstrated on Georgia foreclosure law, the approach generalises to multi-jurisdictional corpora and provides a foundation for explainable legal-decision support at scale.
 
-### 6 References
+### 7 References
 
 Georgia Code § 23-2-114 — “Powers of sale to be construed strictly; manner of sale; who may exercise” (2024).
 Arias J. et al. — Automated Legal Reasoning with Discretion to Act using s(LAW), arXiv:2401.14511 (2024).
