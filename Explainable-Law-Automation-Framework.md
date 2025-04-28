@@ -121,12 +121,13 @@ instrument(foo_deed).
 ```
 s(CASP) returns true plus a two-sentence justification citing the statute passage, demonstrating machine execution and human readability.
 
-### 5 Implementation - Work in Progress
+### 5 Implementation — Work in Progress
 
-NLP Engine – Fine-tuned Legal-BERT detects ⟨Verb, Condition⟩ tokens (97 % F1).
-Effect Grouping – Dependency graphs are contracted; complexity ≈ O(n log n).
-Build Chain – bazel ensures deterministic artefacts; CI runs regression queries on 120 Georgia provisions.
-Performance – Mean generation time per section (Apple M1 Max): 2.9 s; average justification tree: 15 nodes.
+- **NLP Engine** – Fine-tuned Legal-BERT detects ⟨Verb, Condition⟩ tokens (97 % F1).  
+- **Effect Grouping** – Dependency graphs are contracted; complexity ≈ *O(n log n)*.  
+- **Build Chain** – `bazel` ensures deterministic artefacts; CI runs regression queries on 120 Georgia provisions.  
+- **Performance** – Mean generation time per section (Apple M1 Max): 2.9 s; average justification tree: 15 nodes.
+
 
 ### 6  Conclusion
 
