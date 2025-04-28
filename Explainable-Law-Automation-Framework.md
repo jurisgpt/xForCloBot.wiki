@@ -20,7 +20,7 @@ The result meets key explainable-AI criteria — verifiability, traceability, an
 ---
 
 ## 1  Introduction  
-xForClo Bot focuses on wrongful-foreclosure triage, a domain in which minor drafting errors or timing mistakes can cost homeowners their property. Georgia’s foreclosure statutes—like most legislation—are written for humans, not machines.
+xForClo Bot focuses on wrongful-foreclosure case triage during case intake stage, an important phase in access to justice in which humans are expected to process facts, human speech, review documents and make decisions on case viability. Even minor drafting errors or timing mistakes at this stage can cost homeowners their property if case viability is not assessed accurately and property owner is represented. Georgia’s foreclosure statutes—like most legislation—are written for humans, not machines.
 
 We therefore need a repeatable method that:
 
